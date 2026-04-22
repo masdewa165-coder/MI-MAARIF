@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI Ma'arif Pulutan Salatiga | Membentuk Generasi Qur'ani & Berakhlakul Karimah</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration for NU Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nugreen: {
+                            50: '#e6f4ea',
+                            100: '#cce9d5',
+                            500: '#008542',
+                            600: '#006633', // Primary NU Green
+                            700: '#004d26',
+                            900: '#003319',
+                        },
+                        nugold: {
+                            500: '#F59E0B', // Amber
+                            600: '#D97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for extra polish */
+        .hero-pattern {
+            background-color: #006633;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .blob-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- Top Bar -->
+    <div class="bg-nugreen-700 text-white py-2 text-sm hidden md:block">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex space-x-4">
+                <span><i class="fas fa-envelope mr-2 text-nugold-500"></i> info@mimaarifpulutan.sch.id</span>
+                <span><i class="fas fa-phone mr-2 text-nugold-500"></i> (0298) 123456</span>
+                <span><i class="fas fa-map-marker-alt mr-2 text-nugold-500"></i> Pulutan, Sidorejo, Salatiga</span>
+            </div>
+            <div class="flex space-x-3">
+                <a href="#" class="hover:text-nugold-500 transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-nugold-500 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-nugold-500 transition"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3">
+                    <!-- Placeholder Logo (Using generic school icon for now) -->
+                    <div class="w-12 h-12 bg-nugreen-600 text-white rounded-full flex items-center justify-center text-xl shadow-lg border-2 border-nugold-500">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-nugreen-700 leading-tight">MI MA'ARIF</h1>
+                        <p class="text-sm font-semibold text-nugold-600 leading-tight">PULUTAN SALATIGA</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-gray-700 hover:text-nugreen-600 font-medium transition">Beranda</a>
+                    <a href="#profil" class="text-gray-700 hover:text-nugreen-600 font-medium transition">Profil</a>
+                    <a href="#keunggulan" class="text-gray-700 hover:text-nugreen-600 font-medium transition">Keunggulan</a>
+                    <a href="#program" class="text-gray-700 hover:text-nugreen-600 font-medium transition">Program</a>
+                    <a href="#ppdb" class="bg-nugold-500 hover:bg-nugold-600 text-white px-6 py-2 rounded-full font-semibold transition shadow-md">PPDB 2026</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-nugreen-700 text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="flex flex-col px-4 py-2 space-y-3 pb-6">
+                <a href="#beranda" class="mobile-link text-gray-700 hover:text-nugreen-600 font-medium py-2 border-b border-gray-50">Beranda</a>
+                <a href="#profil" class="mobile-link text-gray-700 hover:text-nugreen-600 font-medium py-2 border-b border-gray-50">Profil</a>
+                <a href="#keunggulan" class="mobile-link text-gray-700 hover:text-nugreen-600 font-medium py-2 border-b border-gray-50">Keunggulan</a>
+                <a href="#program" class="mobile-link text-gray-700 hover:text-nugreen-600 font-medium py-2 border-b border-gray-50">Program</a>
+                <a href="#ppdb" class="mobile-link bg-nugold-500 text-white px-4 py-2 rounded font-semibold text-center mt-2">Daftar PPDB</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-pattern relative pt-20 pb-32 lg:pt-28 lg:pb-40 overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center">
+                <!-- Text Content -->
+                <div class="lg:w-1/2 text-white mb-12 lg:mb-0 text-center lg:text-left">
+                    <span class="inline-block py-1 px-3 rounded-full bg-nugreen-500/50 border border-nugreen-100/30 text-sm font-semibold mb-6 backdrop-blur-sm">
+                        <i class="fas fa-star text-nugold-500 mr-1"></i> Madrasah Ibtidaiyah Unggulan
+                    </span>
+                    <h2 class="text-4xl lg:text-6xl font-bold leading-tight mb-6">
+                        Membentuk Generasi <span class="text-nugold-500">Qur'ani</span> & Berakhlakul Karimah
+                    </h2>
+                    <p class="text-lg text-green-50 mb-8 max-w-xl mx-auto lg:mx-0">
+                        MI Ma'arif Pulutan Salatiga mendidik putra-putri Anda dengan fondasi agama yang kuat berhaluan Ahlussunnah Wal Jama'ah an-Nahdliyah, prestasi akademik, dan kemandirian.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center lg:justify-start">
+                        <a href="#ppdb" class="bg-nugold-500 hover:bg-nugold-600 text-white px-8 py-3 rounded-full font-bold text-lg transition shadow-lg transform hover:-translate-y-1">
+                            Daftar Sekarang <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#profil" class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white border border-white/50 px-8 py-3 rounded-full font-bold text-lg transition shadow-lg">
+                            Pelajari Profil
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image/Graphic -->
+                <div class="lg:w-1/2 flex justify-center relative">
+                    <div class="absolute inset-0 bg-nugold-500 blob-shape opacity-20 transform translate-x-4 translate-y-4 filter blur-xl"></div>
+                    <img src="https://images.unsplash.com/photo-1609599006353-e629aaab2ae3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Siswa Siswi Belajar" class="relative z-10 rounded-2xl shadow-2xl border-4 border-white object-cover h-[400px] w-full max-w-md object-center" onerror="this.src='https://images.unsplash.com/photo-1585036156171-384164a8c675?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center space-x-3 border-l-4 border-nugold-500">
+                        <div class="bg-nugreen-100 text-nugreen-600 w-12 h-12 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-semibold">Terakreditasi</p>
+                            <p class="text-xl font-bold text-nugreen-700">A (Unggul)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Wave Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-0">
+            <svg class="relative block w-full h-12 md:h-24" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118,130.83,123.63,192.27,108.36,236.4,97.74,281.39,78.26,321.39,56.44Z" fill="#f9fafb"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Keunggulan Section -->
+    <section id="keunggulan" class="py-16 bg-gray-50 -mt-8 relative z-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-nugold-600 font-bold tracking-wider uppercase text-sm mb-2">Mengapa Memilih Kami?</h3>
+                <h2 class="text-3xl md:text-4xl font-bold text-nugreen-700">Keunggulan MI Ma'arif Pulutan</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-nugreen-500 group">
+                    <div class="w-16 h-16 bg-nugreen-50 rounded-full flex items-center justify-center text-3xl text-nugreen-600 mb-6 group-hover:bg-nugreen-600 group-hover:text-white transition">
+                        <i class="fas fa-quran"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">Pendidikan Agama Kuat</h4>
+                    <p class="text-gray-600 text-sm">Pembiasaan sholat dhuha, dzuhur berjamaah, hafalan juz 30, serta penanaman aqidah Ahlussunnah Wal Jama'ah.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-nugold-500 group">
+                    <div class="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center text-3xl text-nugold-500 mb-6 group-hover:bg-nugold-500 group-hover:text-white transition">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">Kurikulum Modern</h4>
+                    <p class="text-gray-600 text-sm">Memadukan kurikulum Merdeka Belajar dari Kemdikbud dan Kemenag, didukung literasi digital.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-nugreen-500 group">
+                    <div class="w-16 h-16 bg-nugreen-50 rounded-full flex items-center justify-center text-3xl text-nugreen-600 mb-6 group-hover:bg-nugreen-600 group-hover:text-white transition">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">Pendidik Kompeten</h4>
+                    <p class="text-gray-600 text-sm">Dibimbing oleh guru-guru profesional, sabar, dan berdedikasi tinggi dalam mendidik karakter anak.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-nugold-500 group">
+                    <div class="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center text-3xl text-nugold-500 mb-6 group-hover:bg-nugold-500 group-hover:text-white transition">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">Beragam Prestasi</h4>
+                    <p class="text-gray-600 text-sm">Siswa-siswi kami aktif menjuarai berbagai perlombaan akademik, olahraga, maupun seni islami.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil / Visi Misi Section -->
+    <section id="profil" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Image -->
+                <div class="lg:w-1/2 relative">
+                    <div class="absolute inset-0 bg-nugreen-600 transform translate-x-4 translate-y-4 rounded-2xl z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gedung Sekolah" class="relative z-10 rounded-2xl shadow-xl w-full object-cover h-[450px]">
+                    <div class="absolute top-1/2 -right-12 transform -translate-y-1/2 bg-white p-6 rounded-xl shadow-2xl z-20 hidden md:block">
+                        <div class="text-center">
+                            <span class="block text-4xl font-black text-nugreen-600">30+</span>
+                            <span class="block text-sm font-semibold text-gray-600 uppercase">Tahun<br>Pengalaman</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="lg:w-1/2">
+                    <h3 class="text-nugold-600 font-bold tracking-wider uppercase text-sm mb-2">Tentang Madrasah</h3>
+                    <h2 class="text-3xl md:text-4xl font-bold text-nugreen-700 mb-6">Mewujudkan Generasi Emas Nahdlatul Ulama</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        MI Ma'arif Pulutan Salatiga berada di bawah naungan Lembaga Pendidikan Ma'arif NU. Kami berkomitmen menyelenggarakan pendidikan dasar yang tidak hanya unggul dalam ilmu pengetahuan umum, tetapi juga kokoh dalam penanaman nilai-nilai Islam toleran (Rahmatan Lil 'Alamin).
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-nugreen-100 rounded-full flex items-center justify-center text-nugreen-600 mt-1">
+                                <i class="fas fa-eye text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-gray-800 mb-2">Visi Madrasah</h4>
+                                <p class="text-gray-600 italic">"Terwujudnya peserta didik yang Beriman, Bertaqwa, Cerdas, Terampil, dan Berakhlakul Karimah berhaluan Ahlussunnah Wal Jama'ah An-Nahdliyah."</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-nugreen-100 rounded-full flex items-center justify-center text-nugreen-600 mt-1">
+                                <i class="fas fa-bullseye text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-gray-800 mb-2">Misi Utama</h4>
+                                <ul class="text-gray-600 space-y-2 list-none">
+                                    <li><i class="fas fa-check text-nugold-500 mr-2"></i> Menanamkan aqidah Islamiyah ala Aswaja.</li>
+                                    <li><i class="fas fa-check text-nugold-500 mr-2"></i> Melaksanakan pembelajaran aktif, inovatif, kreatif.</li>
+                                    <li><i class="fas fa-check text-nugold-500 mr-2"></i> Mengembangkan minat, bakat, dan potensi peserta didik.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program & Ekstrakurikuler -->
+    <section id="program" class="py-20 bg-nugreen-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="text-nugold-600 font-bold tracking-wider uppercase text-sm mb-2">Pengembangan Diri</h3>
+                <h2 class="text-3xl md:text-4xl font-bold text-nugreen-700">Program & Ekstrakurikuler</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Kami menyediakan berbagai wadah untuk mengembangkan minat, bakat, serta karakter peserta didik di luar jam pelajaran formal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Program 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pencak Silat" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-4 text-white font-bold text-xl">Pagar Nusa</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 text-sm">Pencak Silat Nahdlatul Ulama Pagar Nusa untuk melatih kedisiplinan, ketangkasan fisik, dan bela diri yang berakhlak.</p>
+                    </div>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-nugreen-600 flex items-center justify-center text-white text-6xl group-hover:scale-110 transition duration-500">
+                            <i class="fas fa-campground"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-4 text-white font-bold text-xl">Pramuka</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 text-sm">Membentuk kemandirian, gotong royong, cinta alam, dan jiwa kepemimpinan sejak dini (Pramuka Siaga & Penggalang).</p>
+                    </div>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-amber-600 flex items-center justify-center text-white text-6xl group-hover:scale-110 transition duration-500">
+                            <i class="fas fa-quran"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-4 text-white font-bold text-xl">Tahfidz Qur'an</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 text-sm">Program unggulan hafalan Al-Qur'an (Juz 30) dengan metode yang menyenangkan dan target kelulusan yang jelas.</p>
+                    </div>
+                </div>
+                
+                <!-- Program 4 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1591522810850-58128c5fb089?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Seni Musik Islami" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-4 text-white font-bold text-xl">Seni Hadroh / Rebana</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 text-sm">Melestarikan budaya Islam Nusantara melalui seni musik rebana dan pembacaan sholawat nabi.</p>
+                    </div>
+                </div>
+
+                <!-- Program 5 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-blue-600 flex items-center justify-center text-white text-6xl group-hover:scale-110 transition duration-500">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-4 text-white font-bold text-xl">Futsal & Olahraga</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 text-sm">Fasilitas olahraga untuk menjaga kesehatan fisik dan melatih kerjasama tim antar siswa.</p>
+                    </div>
+                </div>
+
+                <!-- Program 6 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-purple-600 flex items-center justify-center text-white text-6xl group-hover:scale-110 transition duration-500">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-4 text-white font-bold text-xl">Komputer Dasar</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 text-sm">Pengenalan teknologi informasi sejak dini untuk menyiapkan siswa menghadapi era digital dengan bijak.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info PPDB Banner -->
+    <section id="ppdb" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="bg-nugreen-700 rounded-3xl overflow-hidden shadow-2xl relative">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 2px, transparent 2px); background-size: 30px 30px;"></div>
+                
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between p-10 md:p-16">
+                    <div class="md:w-2/3 text-center md:text-left mb-8 md:mb-0">
+                        <span class="inline-block bg-nugold-500 text-white text-sm font-bold px-3 py-1 rounded-full mb-4">Telah Dibuka!</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027</h2>
+                        <p class="text-nugreen-100 text-lg mb-0">Mari bergabung bersama keluarga besar MI Ma'arif Pulutan Salatiga. Kuota terbatas, segera daftarkan putra-putri Anda!</p>
+                    </div>
+                    <div class="md:w-1/3 flex flex-col space-y-4 md:items-end">
+                        <a href="https://wa.me/6281234567890" target="_blank" class="bg-white text-nugreen-700 hover:bg-gray-100 px-8 py-4 rounded-xl font-bold text-lg transition shadow-lg text-center flex items-center justify-center w-full md:w-auto">
+                            <i class="fab fa-whatsapp text-2xl mr-2 text-green-500"></i> Daftar via WhatsApp
+                        </a>
+                        <a href="#" class="bg-nugreen-600 hover:bg-nugreen-500 border border-nugreen-400 text-white px-8 py-3 rounded-xl font-semibold transition text-center w-full md:w-auto">
+                            Unduh Brosur (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fasilitas Grid (Galeri Singkat) -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-nugreen-700">Fasilitas Memadai</h2>
+                <div class="w-20 h-1 bg-nugold-500 mx-auto mt-4 rounded"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative group overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1564683214965-3619addd900d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Masjid / Mushola" class="w-full h-48 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="p-4 text-white font-semibold">Mushola Representatif</div>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg bg-nugreen-100 flex items-center justify-center">
+                     <div class="text-center p-4">
+                         <div class="text-nugreen-600 text-4xl mb-2"><i class="fas fa-images"></i></div>
+                         <h4 class="font-bold text-gray-800">Lihat Semua Fasilitas</h4>
+                         <a href="#" class="text-sm text-nugreen-600 hover:underline mt-2 inline-block">Buka Galeri <i class="fas fa-arrow-right text-xs"></i></a>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-nugreen-900 text-white pt-16 pb-8 border-t-4 border-nugold-500">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Col 1: About -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-white text-nugreen-700 rounded-full flex items-center justify-center text-lg">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h2 class="text-xl font-bold">MI MA'ARIF<br><span class="text-sm text-nugold-500">PULUTAN</span></h2>
+                    </div>
+                    <p class="text-nugreen-100 text-sm leading-relaxed mb-6">
+                        Lembaga pendidikan dasar berciri khas Islam Ahlussunnah Wal Jama'ah an-Nahdliyah yang berkomitmen mencetak generasi cerdas, berprestasi, dan berakhlakul karimah.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-nugreen-800 flex items-center justify-center hover:bg-nugold-500 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-nugreen-800 flex items-center justify-center hover:bg-nugold-500 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-nugreen-800 flex items-center justify-center hover:bg-nugold-500 transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold border-b-2 border-nugold-500 pb-2 mb-6 inline-block">Tautan Cepat</h3>
+                    <ul class="space-y-3 text-nugreen-100 text-sm">
+                        <li><a href="#beranda" class="hover:text-nugold-500 transition"><i class="fas fa-chevron-right text-xs mr-2 text-nugold-500"></i> Beranda</a></li>
+                        <li><a href="#profil" class="hover:text-nugold-500 transition"><i class="fas fa-chevron-right text-xs mr-2 text-nugold-500"></i> Profil Sekolah</a></li>
+                        <li><a href="#keunggulan" class="hover:text-nugold-500 transition"><i class="fas fa-chevron-right text-xs mr-2 text-nugold-500"></i> Visi & Misi</a></li>
+                        <li><a href="#program" class="hover:text-nugold-500 transition"><i class="fas fa-chevron-right text-xs mr-2 text-nugold-500"></i> Ekstrakurikuler</a></li>
+                        <li><a href="#ppdb" class="hover:text-nugold-500 transition"><i class="fas fa-chevron-right text-xs mr-2 text-nugold-500"></i> Info PPDB</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold border-b-2 border-nugold-500 pb-2 mb-6 inline-block">Hubungi Kami</h3>
+                    <ul class="space-y-4 text-nugreen-100 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-nugold-500 text-lg"></i>
+                            <span>Jl. Raya Pulutan No.XX, Kel. Pulutan, Kec. Sidorejo, Kota Salatiga, Jawa Tengah 50716</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-nugold-500 text-lg"></i>
+                            <span>(0298) 123456 / 0812-3456-7890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-nugold-500 text-lg"></i>
+                            <span>info@mimaarifpulutan.sch.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Maps Placeholder -->
+                <div>
+                    <h3 class="text-lg font-bold border-b-2 border-nugold-500 pb-2 mb-6 inline-block">Lokasi</h3>
+                    <div class="bg-gray-200 w-full h-32 rounded-lg flex items-center justify-center text-gray-500 text-sm overflow-hidden border-2 border-nugreen-700">
+                        <!-- Peta Google Maps Embed ditaruh di sini, sementara menggunakan image/icon -->
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Map Location" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute font-bold text-nugreen-900 bg-white/80 px-2 py-1 rounded">Peta Lokasi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-nugreen-700 pt-6 mt-6 text-center text-sm text-nugreen-200">
+                <p>&copy; 2026 MI Ma'arif Pulutan Salatiga. All Rights Reserved.</p>
+                <p class="mt-1">Dibuat oleh <a href="https://www.builddigital.space/" target="_blank" rel="noopener noreferrer" class="text-nugold-500 hover:text-white transition font-semibold">PT Vidhara Tekno Solusindo</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu & Scroll -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Smooth Scroll handling via Tailwind class "scroll-smooth" on HTML tag handles most,
+        // but adding offset for fixed header if needed.
+    </script>
+</body>
+</html>
